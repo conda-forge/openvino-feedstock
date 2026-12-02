@@ -1,5 +1,5 @@
-{% set version_postfix = "2026.4.1" %}
-{% set version = "2026.4.1" %}
+{% set version_postfix = "2026.5.0" %}
+{% set version = "2026.5.0" %}
 
 package:
   name: openvino-split
@@ -7,17 +7,17 @@ package:
 
 source:
   - url: https://github.com/openvinotoolkit/openvino/archive/refs/tags/{{ version }}.tar.gz
-    sha256: 1ee85264556025486a4745a2d452ea823c578b3d162768bfef590366d2e6c539
+    sha256: d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da
     patches:
       - patches/0001-Fix-compiling-Compute-Lib-with-scons-for-arm64.patch   # [aarch64]
       - patches/0002-don-t-prescribe-protobuf-major-version.patch
       - patches/0003-Fix-NPU-Level-Zero-target-dependency.patch   # [linux64]
       - patches/0004-fix-aarch64-autovec-preference.patch  # [aarch64]
-  - url: https://github.com/ARM-software/ComputeLibrary/archive/7f8a8ab512ad8d1c1c207003ac5f96c4445da36f.tar.gz  # [aarch64 or arm64]
-    sha256: 040222d5e80191dc3c1f6c855b35638d9e0b547f6c1bf81b0618778c26d8307c  # [aarch64 or arm64]
+  - url: https://github.com/ARM-software/ComputeLibrary/archive/ff4646a9683aa80f74527e8d7ee3b42061040505.tar.gz  # [aarch64 or arm64]
+    sha256: 926a1c606049da583f4d8bd1d6762c55b731822330bad257b3b6345c90229845  # [aarch64 or arm64]
     folder: src/plugins/intel_cpu/thirdparty/ComputeLibrary  # [aarch64 or arm64]
-  - url: https://github.com/openvinotoolkit/oneDNN/archive/1289c3b65dd6a119a5ed12a816517d9c3a21d81b.tar.gz
-    sha256: 726a93992e65152f338fa7bce536fa9ed6c9f395de80d1e55f01ecc3fece7f11
+  - url: https://github.com/openvinotoolkit/oneDNN/archive/12bc410b707814ea1e9082094cb2e930c9e6c319.tar.gz
+    sha256: 461bd8b66e4f2bc1e9863a602607825a6b73828acfbfb167906650f805e914ab
     folder: src/plugins/intel_cpu/thirdparty/onednn
   - url: https://github.com/ARM-software/kleidiai/archive/dc50c2e68d2eb28efe17c835c754f1d6421f30e8.tar.gz
     sha256: e2032ce93f2cdd2cd7f698ba2a5f216a446a12a8c918d79e7e398476dba80c8b
@@ -25,9 +25,13 @@ source:
   - url: https://github.com/openvinotoolkit/mlas/archive/d1bc25ec4660cddd87804fcf03b2411b5dfb2e94.tar.gz
     sha256: 0a44fbfd4b13e8609d66ddac4b11a27c90c1074cde5244c91ad197901666004c
     folder: src/plugins/intel_cpu/thirdparty/mlas
-  - url: https://github.com/uxlfoundation/oneDNN/archive/a3d459721b72c3a9d2685b46c03dafee7af0f25c.tar.gz  # [win64 or linux64]
-    sha256: cf6b29b5b41c8f2de1a05c3dd0013c4ee773724b0d20d6fa7dbb9b332e698180  # [win64 or linux64]
+  - url: https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz  # [win64 or linux64]
+    sha256: 090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc  # [win64 or linux64]
     folder: src/plugins/intel_gpu/thirdparty/onednn_gpu  # [win64 or linux64]
+  # TernOCL kernels are embedded by the GPU plugin on both Windows and Linux.
+  - url: https://github.com/libxsmm/TernOCL/archive/43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6.tar.gz  # [win64 or linux64]
+    sha256: 3788438366201dfa83e9b5a3c574fcb2f19a4f7b7fc46930a522a402f1d560b8  # [win64 or linux64]
+    folder: src/plugins/intel_gpu/thirdparty/TernOCL  # [win64 or linux64]
   - url: https://github.com/intel/level-zero-npu-extensions/archive/b11dc98b48f9f0dbb8c3b44f73b42f295a32097f.tar.gz  # [linux64]
     sha256: efcd63604c4b837d69e810affe1c70c7438af62ae39e7f1e89714009d4c7e98e  # [linux64]
     folder: src/plugins/intel_npu/thirdparty/level-zero-ext  # [linux64]
@@ -44,7 +48,7 @@ requirements:
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
     - ninja
-    - pkg-config
+    - pkgconf
     - scons  # [aarch64 or arm64]
     - cmake
     # only one python version during initial build
@@ -678,7 +682,7 @@ outputs:
         - {{ compiler('c') }}
         - ninja
         - cmake
-        - pkg-config
+        - pkgconf
         - {{ stdlib("c") }}
       files:
         - snippets/
@@ -708,8 +712,9 @@ outputs:
         - if not exist %LIBRARY_BIN%\openvino_tensorflow_frontend.dll exit 1        # [win]
         - if not exist %LIBRARY_BIN%\openvino_tensorflow_lite_frontend.dll exit 1   # [win]
 
+        # Keep prefix include/library paths when compiling without CFLAGS/LDFLAGS.
         # check that devices are found using OpenVINO C API
-        - $CC snippets/openvino_available_devices.c $(pkg-config --cflags --libs openvino) -Wl,-rpath,$PREFIX/lib -o openvino_devices_test  # [unix]
+        - $CC snippets/openvino_available_devices.c $(pkgconf --keep-system-cflags --keep-system-libs --cflags --libs openvino) -Wl,-rpath,$PREFIX/lib -o openvino_devices_test  # [unix]
         - ./openvino_devices_test  # [unix]
 
         # check that frontends are found using OpenVINO C++ API
@@ -758,7 +763,7 @@ outputs:
         - {{ compiler('cxx') }}
         - {{ compiler('c') }}
         - ninja
-        - pkg-config
+        - pkgconf
         - cmake
         - {{ stdlib("c") }}
       files:
@@ -770,8 +775,9 @@ outputs:
         # check that devices and frontends are found using Python API
         - python snippets/openvino_available_components.py  # [unix]
 
+        # Keep prefix include/library paths when compiling without CFLAGS/LDFLAGS.
         # check that devices are found using OpenVINO C API
-        - $CC snippets/openvino_available_devices.c $(pkg-config --cflags --libs openvino) -Wl,-rpath,$PREFIX/lib -o openvino_devices_test  # [unix]
+        - $CC snippets/openvino_available_devices.c $(pkgconf --keep-system-cflags --keep-system-libs --cflags --libs openvino) -Wl,-rpath,$PREFIX/lib -o openvino_devices_test  # [unix]
         - ./openvino_devices_test  # [unix]
 
         # check that frontends are found using OpenVINO C++ API
