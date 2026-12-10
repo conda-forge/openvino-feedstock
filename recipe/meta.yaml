@@ -1,5 +1,5 @@
 {% set version_postfix = "2026.5.0" %}
-{% set version = "2026.5.0" %}
+{% set version = "2026.5.1" %} 
 
 package:
   name: openvino-split
@@ -7,7 +7,7 @@ package:
 
 source:
   - url: https://github.com/openvinotoolkit/openvino/archive/refs/tags/{{ version }}.tar.gz
-    sha256: d60995bb6d953d5e3f0ac243f99b96117972acd670dae16050299c7f3d14a7da
+    sha256: 0321ace1d8a8e91b1e018cdf8df99ba142cca33ec1d36cddeb7236c081c50878
     patches:
       - patches/0001-Fix-compiling-Compute-Lib-with-scons-for-arm64.patch   # [aarch64]
       - patches/0002-don-t-prescribe-protobuf-major-version.patch
@@ -40,7 +40,7 @@ source:
     folder: thirdparty/onnx/onnx
 
 build:
-  number: 2
+  number: 0
 
 requirements:
   build:
