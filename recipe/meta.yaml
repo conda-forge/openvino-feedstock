@@ -1,5 +1,5 @@
 {% set version_postfix = "2026.5.1" %}
-{% set version = "2026.5.1" %} 
+{% set version = "2026.5.1" %}
 
 package:
   name: openvino-split
@@ -11,7 +11,6 @@ source:
     patches:
       - patches/0001-Fix-compiling-Compute-Lib-with-scons-for-arm64.patch   # [aarch64]
       - patches/0002-don-t-prescribe-protobuf-major-version.patch
-      - patches/0003-Fix-NPU-Level-Zero-target-dependency.patch   # [linux64]
       - patches/0004-fix-aarch64-autovec-preference.patch  # [aarch64]
   - url: https://github.com/ARM-software/ComputeLibrary/archive/ff4646a9683aa80f74527e8d7ee3b42061040505.tar.gz  # [aarch64 or arm64]
     sha256: 926a1c606049da583f4d8bd1d6762c55b731822330bad257b3b6345c90229845  # [aarch64 or arm64]
@@ -25,8 +24,8 @@ source:
   - url: https://github.com/openvinotoolkit/mlas/archive/d1bc25ec4660cddd87804fcf03b2411b5dfb2e94.tar.gz
     sha256: 0a44fbfd4b13e8609d66ddac4b11a27c90c1074cde5244c91ad197901666004c
     folder: src/plugins/intel_cpu/thirdparty/mlas
-  - url: https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz  # [win64 or linux64]
-    sha256: 090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc  # [win64 or linux64]
+  - url: https://github.com/uxlfoundation/oneDNN/archive/ea401d0eac9f4b7abb2fc52a38eb59bc17fe6067.tar.gz  # [win64 or linux64]
+    sha256: d9526e3a127c12ad7b1419234125ea445dc62241f335a8ff21789e28802a9837    # [win64 or linux64]
     folder: src/plugins/intel_gpu/thirdparty/onednn_gpu  # [win64 or linux64]
   # TernOCL kernels are embedded by the GPU plugin on both Windows and Linux.
   - url: https://github.com/libxsmm/TernOCL/archive/43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6.tar.gz  # [win64 or linux64]
