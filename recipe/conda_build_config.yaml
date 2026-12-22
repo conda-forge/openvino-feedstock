@@ -1,2 +1,26 @@
 github_actions_labels:            # [win]
 - blacksmith-8vcpu-windows-2025   # [win]
+
+# Pinning keys that this recipe does not use, set to a single value each.
+# conda-build expands every combination of them, which needs > 9 GB when rerendering.
+# Can be removed once https://github.com/conda/conda-build/pull/6280 is released.
+blas_impl:
+  - openblas
+nodejs:
+  - '26'
+r_base:
+  - '4.5'
+libarrow:
+  - '26.0'
+libarrow_all:
+  - '26.0'
+root_base:
+  - 6.40.4
+root_cxx_standard:
+  - '23'
+clhep:
+  - 2.4.7.2
+geant4:
+  - 11.5.0
+hip_compiler_version:
+  - None
