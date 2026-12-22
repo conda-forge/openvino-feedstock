@@ -160,15 +160,6 @@ Package license: Apache-2.0
 
 Summary: OpenVINO C++ / C / Python Runtimes & Development files
 
-About libopenvino-arm-cpu-plugin
---------------------------------
-
-
-
-Package license: Apache-2.0
-
-Summary: OpenVINO ARM® CPU plugin
-
 About libopenvino-intel-gpu-plugin
 ----------------------------------
 
@@ -186,6 +177,15 @@ About libopenvino-intel-npu-plugin
 Package license: Apache-2.0
 
 Summary: OpenVINO Intel® NPU plugin
+
+About libopenvino-arm-cpu-plugin
+--------------------------------
+
+
+
+Package license: Apache-2.0
+
+Summary: OpenVINO ARM® CPU plugin
 
 Current build status
 ====================
@@ -216,13 +216,6 @@ Current build status
               <td>
                 <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=19204&branchName=main">
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/openvino-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=19204&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/openvino-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_" alt="variant">
                 </a>
               </td>
             </tr>
