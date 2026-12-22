@@ -4,6 +4,8 @@ set -exuo pipefail
 
 if [[ "${CONDA_BUILD_CROSS_COMPILATION:-0}" == 1 ]]; then
     CMAKE_ARGS="${CMAKE_ARGS} -DProtobuf_PROTOC_EXECUTABLE=$BUILD_PREFIX/bin/protoc"
+    # upstream defaults to the bundled flatbuffers when cross-compiling to riscv64
+    CMAKE_ARGS="${CMAKE_ARGS} -DENABLE_SYSTEM_FLATBUFFERS=ON"
 fi
 
 # The GPU plugin is only packaged for linux64 and win64, but upstream enables it for any x86_64 by default
