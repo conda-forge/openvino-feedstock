@@ -25,6 +25,9 @@ source:
   - url: https://github.com/openvinotoolkit/mlas/archive/d1bc25ec4660cddd87804fcf03b2411b5dfb2e94.tar.gz
     sha256: 0a44fbfd4b13e8609d66ddac4b11a27c90c1074cde5244c91ad197901666004c
     folder: src/plugins/intel_cpu/thirdparty/mlas
+  - url: https://github.com/herumi/xbyak_riscv/archive/420449e1699da1105bdf66d4e267bdda686e65a8.tar.gz  # [riscv64]
+    sha256: 0c0c371dc3cad81afdf20151441480d3e4c213e7c8c9059270d53d6f9dbe8a86  # [riscv64]
+    folder: src/plugins/intel_cpu/thirdparty/xbyak_riscv  # [riscv64]
   - url: https://github.com/uxlfoundation/oneDNN/archive/6038ce6eadf35b5ffe268bd7017de4b149625147.tar.gz  # [win64 or linux64]
     sha256: 090d34bfad41bec02f1a8f237495ab2eca1543d769038a4ad301b614e0101ecc  # [win64 or linux64]
     folder: src/plugins/intel_gpu/thirdparty/onednn_gpu  # [win64 or linux64]
@@ -384,6 +387,35 @@ outputs:
       commands:
         - test -f $PREFIX/lib/openvino-{{ version_postfix }}/libopenvino_arm_cpu_plugin.so
 
+  - name: libopenvino-riscv-cpu-plugin
+    version: {{ version }}
+    script: install/install_cpu.sh
+    about:
+      summary: OpenVINO RISC-V CPU plugin
+      license: Apache-2.0
+      license_file:
+        - LICENSE
+        - licensing/third-party-programs.txt
+        - licensing/onednn_third-party-programs.txt
+        - licensing/runtime-third-party-programs.txt
+    build:
+      skip: true  # [not riscv64]
+    requirements:
+      build:
+        - {{ compiler('cxx') }}
+        - {{ compiler('c') }}
+        - {{ stdlib("c") }}
+        - cmake
+      host:
+        - pugixml
+        - tbb-devel
+        - {{ pin_subpackage('libopenvino', exact=True) }}
+      run:
+        - {{ pin_subpackage('libopenvino', exact=True) }}
+    test:
+      commands:
+        - test -f $PREFIX/lib/openvino-{{ version_postfix }}/libopenvino_riscv_cpu_plugin.so
+
   - name: libopenvino-intel-gpu-plugin
     version: {{ version }}
     script: install/install_gpu.sh
@@ -638,6 +670,7 @@ outputs:
         - {{ pin_subpackage('libopenvino', max_pin='x.x.x') }}
         - {{ pin_subpackage('libopenvino-intel-cpu-plugin', max_pin='x.x.x') }}  # [x86_64]
         - {{ pin_subpackage('libopenvino-arm-cpu-plugin', max_pin='x.x.x') }}  # [aarch64 or arm64]
+        - {{ pin_subpackage('libopenvino-riscv-cpu-plugin', max_pin='x.x.x') }}  # [riscv64]
         - {{ pin_subpackage('libopenvino-intel-gpu-plugin', max_pin='x.x.x') }}  # [win64 or linux64]
         - {{ pin_subpackage('libopenvino-intel-npu-plugin', max_pin='x.x.x') }}  # [linux64]
         - {{ pin_subpackage('libopenvino-auto-plugin', max_pin='x.x.x') }}
@@ -670,6 +703,7 @@ outputs:
         - {{ pin_subpackage('libopenvino-ir-frontend', exact=True) }}
         - {{ pin_subpackage('libopenvino-intel-cpu-plugin', exact=True) }}  # [x86_64]
         - {{ pin_subpackage('libopenvino-arm-cpu-plugin', exact=True) }}  # [aarch64 or arm64]
+        - {{ pin_subpackage('libopenvino-riscv-cpu-plugin', exact=True) }}  # [riscv64]
         - {{ pin_subpackage('libopenvino-intel-gpu-plugin', exact=True) }}  # [win64 or linux64]
         - {{ pin_subpackage('libopenvino-intel-npu-plugin', exact=True) }}  # [linux64]
         - {{ pin_subpackage('libopenvino-auto-plugin', exact=True) }}
@@ -738,6 +772,7 @@ outputs:
         - {{ pin_subpackage('libopenvino-python', max_pin='x.x.x') }}
         - {{ pin_subpackage('libopenvino-intel-cpu-plugin', max_pin='x.x.x') }}  # [x86_64]
         - {{ pin_subpackage('libopenvino-arm-cpu-plugin', max_pin='x.x.x') }}  # [aarch64 or arm64]
+        - {{ pin_subpackage('libopenvino-riscv-cpu-plugin', max_pin='x.x.x') }}  # [riscv64]
         - {{ pin_subpackage('libopenvino-intel-gpu-plugin', max_pin='x.x.x') }}  # [win64 or linux64]
         - {{ pin_subpackage('libopenvino-intel-npu-plugin', exact=True) }}  # [linux64]
         - {{ pin_subpackage('libopenvino-auto-plugin', max_pin='x.x.x') }}
