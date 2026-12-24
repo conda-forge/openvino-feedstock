@@ -1,5 +1,7 @@
 c_compiler:
-- vs2022
+- vs
+c_compiler_version:
+- '2022'
 c_stdlib:
 - vs
 channel_sources:
@@ -7,15 +9,17 @@ channel_sources:
 channel_targets:
 - conda-forge main
 cxx_compiler:
-- vs2022
+- vs
+cxx_compiler_version:
+- '2022'
 flatbuffers:
-- 25.9.23
+- 25.12.19
 github_actions_labels:
 - blacksmith-8vcpu-windows-2025
 libabseil:
 - '20260817'
 libopenvino:
-- 2026.4.1
+- 2026.5.0
 libprotobuf:
 - 7.35.1
 pin_run_as_build:

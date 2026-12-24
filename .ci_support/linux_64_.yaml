@@ -19,11 +19,11 @@ cxx_compiler_version:
 docker_image:
 - quay.io/condaforge/linux-anvil-x86_64:alma10
 flatbuffers:
-- 25.9.23
+- 25.12.19
 libabseil:
 - '20260817'
 libopenvino:
-- 2026.4.1
+- 2026.5.0
 libprotobuf:
 - 7.35.1
 pin_run_as_build:
